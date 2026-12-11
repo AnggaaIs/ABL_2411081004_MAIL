@@ -7,7 +7,10 @@ import org.springframework.stereotype.Service;
 
 import com.angga.mail.dto.OrderEvent;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Service
+@Slf4j
 public class EmailService {
 
   @Autowired
@@ -16,8 +19,10 @@ public class EmailService {
   public void sendOrderConfirmation(OrderEvent event) {
     String to = event.getEmail();
 
+    log.info("Mengirim konfirmasi order ID: {} ke {}", event.getId(), to);
+
     if (to == null || to.isBlank()) {
-      System.out.println("Email kosong untuk order " + event.getId());
+      log.warn("Email kosong untuk order {}", event.getId());
       return;
     }
 
@@ -39,10 +44,10 @@ public class EmailService {
               "Salam,\nPangeran");
 
       mailSender.send(message);
-      System.out.println("Email terkirim ke " + to);
+      log.info("Email terkirim ke {}", to);
 
     } catch (Exception e) {
-      System.err.println("Gagal mengirim email: " + e.getMessage());
+      log.error("Gagal mengirim email: {}", e.getMessage());
     }
   }
 }

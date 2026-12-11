@@ -11,7 +11,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Service
+@Slf4j
 public class MailConsumer {
 
   @Autowired
@@ -25,10 +28,10 @@ public class MailConsumer {
   public void receiveOrder(String payload) {
     try {
       OrderEvent event = objectMapper.readValue(payload, OrderEvent.class);
-      System.out.println("Event order diterima untuk email: " + event.getEmail());
+      log.info("Event order diterima untuk email: {}", event.getEmail());
       emailService.sendOrderConfirmation(event);
     } catch (Exception e) {
-      System.err.println("Gagal memproses event email: " + e.getMessage());
+      log.error("Gagal memproses event email: {}", e.getMessage());
     }
   }
 }
