@@ -16,7 +16,7 @@ pipeline {
     COMPOSE_SVC = 'mail-service'
     IMAGE = 'abl_project-copy-mail-service'
     APP_PORT = '8087'
-    HEALTH_PATH = '/actuator/health'
+    HEALTH_PATH = '/actuator/health/liveness'
     EXPECT_CODES = '200'
     COMPOSE_FILE = 'D:\\ABL\\abl_project - Copy\\docker-compose.yml'
     JAVA_HOME = 'C:\\Program Files\\Java\\jdk-17'
